@@ -81,8 +81,14 @@
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     .card {
@@ -126,8 +132,13 @@
       margin-bottom: 20px;
     }
 
-    .black-text { color: #171323; }
-    .purple-text { color: var(--purple-dark); }
+    .black-text {
+      color: #171323;
+    }
+
+    .purple-text {
+      color: var(--purple-dark);
+    }
 
     .main-btn {
       border: none;
@@ -145,6 +156,16 @@
     .main-btn:hover {
       background: #4c1d95;
       transform: translateY(-3px);
+    }
+
+    .back-btn {
+      background: white;
+      color: var(--purple-dark);
+      border: 2px solid var(--purple-dark);
+    }
+
+    .back-btn:hover {
+      background: #ede9fe;
     }
 
     .password-input {
@@ -235,7 +256,7 @@
     }
 
     .letter {
-      background: #fff;
+      background: white;
       padding: 30px 25px;
       border-radius: 15px;
       text-align: left;
@@ -249,7 +270,9 @@
       text-align: center;
     }
 
-    .letter p { margin-bottom: 15px; }
+    .letter p {
+      margin-bottom: 15px;
+    }
 
     .envelope {
       font-size: 5rem;
@@ -318,23 +341,10 @@
       margin-top: 25px;
     }
 
-    /* Back and next buttons */
     .navigation {
       display: flex;
       justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
       margin-top: 25px;
-    }
-
-    .back-btn {
-      background: white;
-      color: var(--purple-dark);
-      border: 2px solid var(--purple-dark);
-    }
-
-    .back-btn:hover {
-      background: #ede9fe;
     }
 
     /* Background music player */
@@ -374,14 +384,14 @@
       margin: 15px;
     }
 
-    /* Falling kiss animation */
+    /* Falling kisses */
     .falling-kiss {
       position: fixed;
       top: -60px;
       z-index: 9999;
       pointer-events: none;
-      animation: kissFall linear forwards;
       user-select: none;
+      animation: kissFall linear forwards;
     }
 
     @keyframes kissFall {
@@ -396,10 +406,23 @@
     }
 
     @media (max-width: 480px) {
-      .card { padding: 30px 20px; }
-      .gallery img { height: 145px; }
-      .time-box { min-width: 65px; padding: 12px 8px; }
-      .music-player { bottom: 10px; right: 10px; }
+      .card {
+        padding: 30px 20px;
+      }
+
+      .gallery img {
+        height: 145px;
+      }
+
+      .time-box {
+        min-width: 65px;
+        padding: 12px 8px;
+      }
+
+      .music-player {
+        bottom: 10px;
+        right: 10px;
+      }
     }
   </style>
 </head>
@@ -418,7 +441,7 @@
     <button id="musicToggle" onclick="toggleMusic()">▶ Play</button>
   </div>
 
-  <!-- LOGIN -->
+  <!-- LOGIN PAGE -->
   <section class="screen active" id="login">
     <div class="card">
       <div class="heart">💜</div>
@@ -426,109 +449,158 @@
       <h1>Hey, Love.</h1>
       <p>Before you enter, there's something special waiting for you.</p>
 
-      <input type="password" id="password" class="password-input"
-        placeholder="Enter our secret password">
+      <input
+        type="password"
+        id="password"
+        class="password-input"
+        placeholder="Enter our secret password"
+      >
 
       <br>
-      <button class="main-btn" onclick="login()">Unlock My Surprise 💜</button>
+
+      <button class="main-btn" onclick="login()">
+        Unlock My Surprise 💜
+      </button>
+
       <p class="error" id="loginError"></p>
       <p class="footer-note">Made with love, just for you.</p>
     </div>
   </section>
 
-  <!-- WELCOME -->
+  <!-- WELCOME PAGE -->
   <section class="screen" id="welcome">
     <div class="card">
       <div class="heart">💜</div>
       <div class="small-label">A message for you</div>
       <h1>Hey, Love!</h1>
+
       <p>
         Hope you appreciate my little surprise for you.
         I made this with love, just to make you smile as we welcome another year together.
       </p>
+
       <p>Thank you for being part of my 2026. ❤️</p>
-      <button class="main-btn" onclick="showScreen('question')">Continue 💜</button>
+
+      <button class="main-btn" onclick="showScreen('question')">
+        Continue 💜
+      </button>
     </div>
   </section>
 
-  <!-- QUESTION -->
+  <!-- QUESTION PAGE -->
   <section class="screen" id="question">
     <div class="card">
       <div class="small-label">One little question</div>
+
       <h2>Are you happy spending your 2026 with me?</h2>
+
       <p>Be honest... although I already have my favorite answer. hehe. 💜</p>
 
       <div class="choices">
-        <button class="choice-btn" onclick="answer(true)">Of course yes ❤️</button>
-        <button class="choice-btn" onclick="answer(false)">Not so</button>
-        <button class="choice-btn" onclick="answer(false)">No</button>
+        <button class="choice-btn" onclick="answer(true)">
+          Of course yes ❤️
+        </button>
+
+        <button class="choice-btn" onclick="answer(false)">
+          Not so
+        </button>
+
+        <button class="choice-btn" onclick="answer(false)">
+          No
+        </button>
       </div>
 
       <p class="choice-feedback" id="answerFeedback"></p>
     </div>
   </section>
 
-  <!-- SECRET MESSAGE -->
+  <!-- SECRET MESSAGE PAGE -->
   <section class="screen" id="secret">
     <div class="card">
       <div class="small-label">A little secret</div>
+
       <h2>Can you guess my favorite word for you?</h2>
+
       <p>It's a simple word, but it means a lot to me. 💜</p>
 
       <div class="secret-box">
-        <input type="text" class="secret-input" id="secretAnswer"
-          placeholder="Enter your answer...">
-        <button class="main-btn" onclick="checkSecret()">Submit</button>
+        <input
+          type="text"
+          class="secret-input"
+          id="secretAnswer"
+          placeholder="Enter your answer..."
+        >
+
+        <button class="main-btn" onclick="checkSecret()">
+          Submit
+        </button>
+
         <p class="choice-feedback" id="secretFeedback"></p>
       </div>
     </div>
   </section>
 
-  <!-- LETTER -->
+  <!-- LETTER / MESSAGE PAGE -->
   <section class="screen" id="letter">
     <div class="card">
       <div class="small-label">A letter from my heart</div>
+
       <div class="envelope">💌</div>
+
       <h2>To My Love</h2>
 
       <div class="letter">
         <h2>Dear Love,</h2>
+
         <p>
           As 2026 comes to an end, I just want to say how thankful I am
           to have you in my life.
         </p>
+
         <p>
           This year may not have been perfect. We had our happy moments,
           unexpected challenges, misunderstandings, and days when things
           weren't easy.
         </p>
+
         <p>
           But through everything, I'm grateful for the memories we've
           made and the moments we've shared.
         </p>
+
         <p>
           I hope the coming year brings us more happiness, understanding,
           patience, and reasons to smile together.
         </p>
+
         <p>
           Thank you for staying, for being you, and for being part of my story.
         </p>
+
         <p>
           Happy New Year in advance, love. I love you! ❤️
         </p>
+
         <p style="text-align:right;">
           Always yours,<br>
           Your Love 💜
         </p>
       </div>
+
+      <!-- RESTORED CONTINUE BUTTON -->
+      <button class="main-btn" onclick="showScreen('memories')">
+        Continue 💜
+      </button>
     </div>
   </section>
 
-  <!-- MEMORIES -->
+  <!-- MEMORIES PAGE -->
   <section class="screen" id="memories">
     <div class="card">
       <div class="small-label">Our little memories</div>
+
       <h2>Moments Worth Keeping 📸</h2>
+
       <p>
         Every picture holds a memory, and every memory is something
         I'm thankful for.
@@ -541,16 +613,26 @@
         <img src="memory4.jpg" alt="Our memory 4">
       </div>
 
-      <p class="footer-note">Replace these photos with your favorite memories together.</p>
+      <p class="footer-note">
+        Replace these photos with your favorite memories together.
+      </p>
+
+      <!-- RESTORED CONTINUE BUTTON -->
+      <button class="main-btn" onclick="showScreen('voice')">
+        Continue 💜
+      </button>
     </div>
   </section>
 
-  <!-- VOICE MESSAGE -->
+  <!-- VOICE MESSAGE PAGE -->
   <section class="screen" id="voice">
     <div class="card">
       <div class="small-label">A little something extra</div>
+
       <div class="heart">🎧</div>
+
       <h2>A Message Just For You</h2>
+
       <p>
         I also prepared a little voice message.
         I hope you'll take a moment to listen.
@@ -560,14 +642,21 @@
         <source src="love-message.mp3" type="audio/mpeg">
         Your browser does not support audio.
       </audio>
+
+      <!-- RESTORED CONTINUE BUTTON -->
+      <button class="main-btn" onclick="showScreen('countdown')">
+        Continue 💜
+      </button>
     </div>
   </section>
 
-  <!-- COUNTDOWN -->
+  <!-- COUNTDOWN PAGE -->
   <section class="screen" id="countdown">
     <div class="card">
       <div class="small-label">Counting down to another year</div>
+
       <h2>Goodbye, 2026. Hello, 2027! 🎆</h2>
+
       <p>
         A new year, new memories, and hopefully more beautiful
         moments together.
@@ -578,14 +667,17 @@
           <strong id="days">00</strong>
           <span>Days</span>
         </div>
+
         <div class="time-box">
           <strong id="hours">00</strong>
           <span>Hours</span>
         </div>
+
         <div class="time-box">
           <strong id="minutes">00</strong>
           <span>Minutes</span>
         </div>
+
         <div class="time-box">
           <strong id="seconds">00</strong>
           <span>Seconds</span>
@@ -605,6 +697,7 @@
 
       <div class="small-label">A new chapter begins</div>
 
+      <!-- BLACK FONT COLOR -->
       <h1 class="black-text">HAPPY NEW YEAR, LOVE!</h1>
 
       <p>
@@ -619,19 +712,23 @@
 
       <h2 class="purple-text">I love you, always. 💜</h2>
 
+      <!-- KISS BUTTON -->
       <button class="main-btn" onclick="sendKisses()">
         KISS 💋
       </button>
 
       <p class="choice-feedback" id="finalFeedback"></p>
-      <p class="footer-note">Made with love, especially for you.</p>
+
+      <p class="footer-note">
+        Made with love, especially for you.
+      </p>
     </div>
   </section>
 
   <script>
     const PASSWORD = "040926";
 
-    // Page order for Back and Next navigation
+    // Page order for Back button navigation
     const pageOrder = [
       "welcome",
       "question",
@@ -643,23 +740,24 @@
       "final"
     ];
 
-    let currentPageIndex = 0;
-
     // Create background stars
     const starsContainer = document.getElementById("stars");
 
     for (let i = 0; i < 70; i++) {
       const star = document.createElement("div");
+
       star.className = "star";
       star.style.left = Math.random() * 100 + "%";
       star.style.top = Math.random() * 100 + "%";
       star.style.animationDelay = Math.random() * 3 + "s";
+
       starsContainer.appendChild(star);
     }
 
-    // Login
+    // LOGIN
     function login() {
-      const enteredPassword = document.getElementById("password").value;
+      const enteredPassword =
+        document.getElementById("password").value;
 
       if (enteredPassword === PASSWORD) {
         document.getElementById("loginError").textContent = "";
@@ -668,7 +766,7 @@
 
         showScreen("welcome");
 
-        // Try to start music after the user's login click.
+        // Start background music after login.
         playMusic();
       } else {
         document.getElementById("loginError").textContent =
@@ -676,96 +774,119 @@
       }
     }
 
+    // Press Enter to log in
     document.getElementById("password").addEventListener("keydown", function(e) {
-      if (e.key === "Enter") login();
+      if (e.key === "Enter") {
+        login();
+      }
     });
 
-    // Navigate to a page
+    // SHOW PAGE
     function showScreen(screenId) {
       document.querySelectorAll(".screen").forEach(screen => {
         screen.classList.remove("active");
       });
 
-      document.getElementById(screenId).classList.add("active");
+      const nextScreen = document.getElementById(screenId);
 
-      const pageIndex = pageOrder.indexOf(screenId);
+      if (!nextScreen) return;
 
-      if (pageIndex !== -1) {
-        currentPageIndex = pageIndex;
-      }
+      nextScreen.classList.add("active");
 
-      updateNavigation();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      updateNavigation(screenId);
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
     }
 
-    // Add Back and Next buttons to every page after login
-    function updateNavigation() {
-      document.querySelectorAll(".screen .navigation").forEach(nav => nav.remove());
+    // AUTOMATIC BACK BUTTON
+    function updateNavigation(screenId) {
+      // Remove old navigation buttons
+      document.querySelectorAll(".screen .navigation").forEach(nav => {
+        nav.remove();
+      });
 
-      const activeScreen = document.querySelector(".screen.active");
+      // Login page does not need a Back button
+      if (screenId === "login") return;
 
-      if (!activeScreen || activeScreen.id === "login") return;
+      const currentIndex = pageOrder.indexOf(screenId);
 
-      const index = pageOrder.indexOf(activeScreen.id);
-      if (index === -1) return;
+      if (currentIndex <= 0) return;
+
+      const activeScreen = document.getElementById(screenId);
+      const card = activeScreen.querySelector(".card");
 
       const navigation = document.createElement("div");
       navigation.className = "navigation";
 
-      if (index > 0) {
-        const backButton = document.createElement("button");
-        backButton.className = "main-btn back-btn";
-        backButton.textContent = "← Back";
+      const backButton = document.createElement("button");
 
-        backButton.onclick = function() {
-          showScreen(pageOrder[index - 1]);
-        };
+      backButton.className = "main-btn back-btn";
+      backButton.textContent = "← Back";
 
-        navigation.appendChild(backButton);
-      }
+      backButton.onclick = function() {
+        showScreen(pageOrder[currentIndex - 1]);
+      };
 
-      // Do not add a Next button on the final page.
-      // Each page keeps its own Continue/Submit action.
-      activeScreen.querySelector(".card").appendChild(navigation);
+      navigation.appendChild(backButton);
+      card.appendChild(navigation);
     }
 
-    // Relationship question
+    // RELATIONSHIP QUESTION
     function answer(isCorrect) {
-      const feedback = document.getElementById("answerFeedback");
+      const feedback =
+        document.getElementById("answerFeedback");
 
       if (isCorrect) {
-        feedback.textContent = "Yay! That's the answer I was hoping for! I love you! ❤️";
+        feedback.textContent =
+          "Yay! That's the answer I was hoping for! I love you! ❤️";
 
-        setTimeout(() => showScreen("secret"), 1400);
+        setTimeout(() => {
+          showScreen("secret");
+        }, 1400);
       } else {
         feedback.textContent =
           "Aww, try again, love. You know which one I want to hear. 🥺";
       }
     }
 
-    // Secret word
+    // SECRET WORD
     function checkSecret() {
-      const answer = document.getElementById("secretAnswer")
-        .value.trim().toLowerCase();
+      const answer =
+        document.getElementById("secretAnswer")
+          .value.trim().toLowerCase();
 
-      const feedback = document.getElementById("secretFeedback");
+      const feedback =
+        document.getElementById("secretFeedback");
 
       if (answer === "love") {
-        feedback.textContent = "You got it! That's my favorite word. 💜";
+        feedback.textContent =
+          "You got it! That's my favorite word. 💜";
 
-        setTimeout(() => showScreen("letter"), 1200);
+        setTimeout(() => {
+          showScreen("letter");
+        }, 1200);
       } else {
-        feedback.textContent = "Hmm, not quite. Try again, love. ❤️";
+        feedback.textContent =
+          "Hmm, not quite. Try again, love. ❤️";
       }
     }
 
+    // Press Enter to submit secret answer
     document.getElementById("secretAnswer").addEventListener("keydown", function(e) {
-      if (e.key === "Enter") checkSecret();
+      if (e.key === "Enter") {
+        checkSecret();
+      }
     });
 
-    // Background music controls
-    const backgroundMusic = document.getElementById("backgroundMusic");
-    const musicToggle = document.getElementById("musicToggle");
+    // BACKGROUND MUSIC
+    const backgroundMusic =
+      document.getElementById("backgroundMusic");
+
+    const musicToggle =
+      document.getElementById("musicToggle");
 
     function playMusic() {
       backgroundMusic.play()
@@ -786,9 +907,11 @@
       }
     }
 
-    // New Year countdown - Philippine time (UTC+8)
+    // NEW YEAR COUNTDOWN - PHILIPPINE TIME
     function updateCountdown() {
-      const target = new Date("2027-01-01T00:00:00+08:00").getTime();
+      const target =
+        new Date("2027-01-01T00:00:00+08:00").getTime();
+
       const now = Date.now();
       const difference = target - now;
 
@@ -800,48 +923,80 @@
         return;
       }
 
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((difference / (1000 * 60)) % 60);
-      const seconds = Math.floor((difference / 1000) % 60);
+      const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+      );
 
-      document.getElementById("days").textContent = String(days).padStart(2, "0");
-      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+      const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+      );
+
+      const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+      );
+
+      const seconds = Math.floor(
+        (difference / 1000) % 60
+      );
+
+      document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+      document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+      document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+      document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
     }
 
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Falling kiss emoji surprise
+    // FALLING KISS EMOJI SURPRISE
     function sendKisses() {
-      const feedback = document.getElementById("finalFeedback");
+      const feedback =
+        document.getElementById("finalFeedback");
 
       feedback.textContent =
         "Mwahhh! Sending you unlimited kisses! 💋❤️💜";
 
-      const kissEmojis = ["💋", "😘", "💋", "😚", "💋"];
+      const kissEmojis = [
+        "💋",
+        "😘",
+        "💋",
+        "😚",
+        "💋",
+        "💕"
+      ];
 
-      // Create 100 falling kisses
+      // Create 100 falling kiss emojis
       for (let i = 0; i < 100; i++) {
         setTimeout(() => {
           const kiss = document.createElement("div");
 
           kiss.className = "falling-kiss";
+
           kiss.textContent =
-            kissEmojis[Math.floor(Math.random() * kissEmojis.length)];
+            kissEmojis[
+              Math.floor(Math.random() * kissEmojis.length)
+            ];
 
           kiss.style.left = Math.random() * 100 + "vw";
-          kiss.style.fontSize = (20 + Math.random() * 25) + "px";
-          kiss.style.animationDuration = (3 + Math.random() * 4) + "s";
-          kiss.style.animationDelay = (Math.random() * 1.5) + "s";
+
+          kiss.style.fontSize =
+            (20 + Math.random() * 25) + "px";
+
+          kiss.style.animationDuration =
+            (3 + Math.random() * 4) + "s";
 
           document.body.appendChild(kiss);
 
           setTimeout(() => {
             kiss.remove();
-          }, 9000);
+          }, 8000);
 
         }, i * 35);
       }
