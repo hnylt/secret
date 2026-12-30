@@ -4,889 +4,1294 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Surprise For You ❤️</title>
+<meta name="theme-color" content="#090612">
+<title>LOVE | Our Unwritten Chapters 💜</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --bg: #090612;
+  --panel: #171124;
+  --panel2: #21172f;
+  --purple: #a970ff;
+  --light: #dfc5ff;
+  --pink: #e8a4e9;
+  --muted: #aaa0bc;
+  --border: #49305f;
+  --white: #fff;
+}
+
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Poppins', sans-serif;
-    background: #100d18;
-    color: white;
-    overflow-x: hidden;
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
 }
 
 button {
-    font-family: inherit;
-    cursor: pointer;
+  font-family: inherit;
+  cursor: pointer;
 }
 
-.screen {
-    min-height: 100vh;
-    display: none;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    padding: 25px;
-    text-align: center;
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: 4px;
 }
 
-.screen.active {
-    display: flex;
-}
+/* BACKGROUND */
 
-h1, h2 {
-    font-family: 'Playfair Display', serif;
-}
-
-.gold {
-    color: #f5c879;
-}
-
-.small {
-    color: #b9afc5;
-    font-size: 13px;
-    margin-top: 12px;
-}
-
-/* BACKGROUND STARS */
-
-.stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
 }
 
 .star {
-    position: absolute;
-    color: #f5c879;
-    animation: twinkle 2s infinite alternate;
+  position: absolute;
+  color: #c99cff;
+  animation: twinkle 2.5s infinite alternate;
 }
 
 @keyframes twinkle {
-    from { opacity: .2; transform: scale(.7); }
-    to { opacity: 1; transform: scale(1.3); }
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
 }
 
-.screen > * {
-    position: relative;
-    z-index: 1;
+.aurora {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  background: #792dbb;
+  filter: blur(150px);
+  opacity: .12;
+  border-radius: 50%;
+  pointer-events: none;
+  top: 20%;
+  left: 30%;
+  z-index: 0;
+}
+
+/* NAVIGATION */
+
+.topbar {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 20px;
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  background: #090612bb;
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #49305f55;
+}
+
+.topbar.visible {
+  display: flex;
+}
+
+.brand {
+  font-family: 'Playfair Display', serif;
+  color: var(--light);
+  letter-spacing: 3px;
+  font-size: 17px;
+}
+
+.nav-button {
+  background: #251a35;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+/* SCREEN */
+
+.screen {
+  display: none;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  width: 100%;
+  padding: 95px 20px 45px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+  animation: screenIn .65s ease;
+}
+
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 {
+  font-size: clamp(42px, 8vw, 75px);
+  line-height: 1.18;
+}
+
+h2 { font-size: 32px; }
+
+.purple { color: var(--light); }
+
+.tag {
+  color: var(--purple);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  max-width: 530px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin-top: 20px;
+}
+
+.btn {
+  background: linear-gradient(135deg, #7042b2, #b77bff);
+  border: 1px solid #cda7ff;
+  border-radius: 30px;
+  padding: 14px 26px;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 25px;
+  box-shadow: 0 0 25px #a970ff30;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px #a970ff75;
+}
+
+.btn.secondary {
+  background: transparent;
+  border-color: #79559e;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  padding: 35px 25px;
+  background: #171224ed;
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  box-shadow: 0 0 50px #8c45d01a;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 20px;
 }
 
 /* LOGIN */
 
-.login-card {
-    width: 100%;
-    max-width: 390px;
-    padding: 40px 28px;
-    border: 1px solid #66516d;
-    border-radius: 25px;
-    background: rgba(37, 25, 46, .88);
-    box-shadow: 0 0 50px #9a537b22;
-}
-
 .heart {
-    font-size: 50px;
-    margin-bottom: 18px;
-    animation: heartbeat 1.5s infinite;
+  font-size: 48px;
+  margin-bottom: 20px;
+  animation: pulse 1.5s infinite;
 }
 
-@keyframes heartbeat {
-    50% { transform: scale(1.15); }
+@keyframes pulse {
+  50% { transform: scale(1.15); }
 }
 
-.login-card h1 {
-    font-size: 32px;
-    margin-bottom: 12px;
-}
-
-.login-card input {
-    width: 100%;
-    padding: 15px;
-    border: 1px solid #806783;
-    border-radius: 12px;
-    margin: 25px 0 12px;
-    background: #191321;
-    color: white;
-    text-align: center;
-    font-size: 20px;
-    letter-spacing: 7px;
-    outline: none;
-}
-
-.btn {
-    background: linear-gradient(135deg, #d79b62, #f5c879);
-    color: #251628;
-    border: none;
-    padding: 14px 25px;
-    border-radius: 30px;
-    font-weight: 600;
-    transition: .3s;
-}
-
-.btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 5px 25px #f5c87955;
-}
-
-.login-card .btn {
-    width: 100%;
+input {
+  width: 100%;
+  background: #0c0914;
+  border: 1px solid #65427f;
+  border-radius: 12px;
+  padding: 16px;
+  color: white;
+  text-align: center;
+  letter-spacing: 8px;
+  font-size: 20px;
+  margin-top: 25px;
+  outline: none;
 }
 
 #error {
-    color: #ff9bba;
-    font-size: 12px;
-    margin-top: 12px;
-    min-height: 18px;
+  color: #ff9cc7;
+  font-size: 12px;
+  margin-top: 12px;
+  min-height: 18px;
 }
 
-/* WELCOME */
-
-.big-title {
-    font-size: clamp(40px, 8vw, 70px);
-    line-height: 1.2;
-    margin: 20px 0;
-}
-
-.subtitle {
-    color: #c6b8ce;
-    max-width: 500px;
-    line-height: 1.8;
-    font-size: 14px;
-}
-
-.scroll-hint {
-    margin-top: 50px;
-    color: #f5c879;
-    animation: bounce 1.5s infinite;
-}
-
-@keyframes bounce {
-    50% { transform: translateY(10px); }
-}
-
-/* PUZZLE */
-
-.puzzle-card {
-    max-width: 430px;
-    width: 100%;
-    padding: 35px 25px;
-    border-radius: 22px;
-    background: #211a2c;
-    border: 1px solid #71566d;
-}
-
-.puzzle-card h2 {
-    font-size: 28px;
-    margin-bottom: 15px;
-}
+/* QUIZ */
 
 .choices {
-    display: grid;
-    gap: 12px;
-    margin-top: 25px;
+  display: grid;
+  gap: 12px;
+  margin-top: 25px;
 }
 
 .choice {
-    background: #30253b;
-    color: white;
-    border: 1px solid #66516d;
-    border-radius: 12px;
-    padding: 14px;
-    transition: .3s;
+  background: #251b36;
+  color: white;
+  border: 1px solid #62457e;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: left;
+  transition: .3s;
 }
 
 .choice:hover {
-    border-color: #f5c879;
-    background: #49334b;
+  background: #3b2752;
+  transform: translateX(4px);
 }
 
-#puzzleMessage {
-    color: #f5c879;
-    margin-top: 18px;
-    font-size: 13px;
+#quizResult {
+  margin-top: 20px;
+  color: var(--light);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* SECRET CLUE */
+
+.clue-box {
+  padding: 22px;
+  margin-top: 25px;
+  background: #21172f;
+  border: 1px dashed #a970ff;
+  border-radius: 15px;
+  max-width: 400px;
+}
+
+.clue-box input {
+  letter-spacing: 2px;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+#clueResult {
+  color: var(--light);
+  margin-top: 12px;
+  font-size: 12px;
 }
 
 /* ENVELOPE */
 
 .envelope {
-    width: 250px;
-    height: 165px;
-    margin: 45px auto;
-    background: #b65f77;
-    border-radius: 5px;
-    position: relative;
-    cursor: pointer;
-    box-shadow: 0 10px 35px #0005;
-    transition: .3s;
+  width: 260px;
+  height: 170px;
+  background: #70428f;
+  position: relative;
+  margin: 55px auto;
+  cursor: pointer;
+  border-radius: 5px;
+  box-shadow: 0 0 40px #a970ff45;
 }
 
-.envelope:hover {
-    transform: translateY(-5px);
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 130px solid transparent;
+  border-right: 130px solid transparent;
+  border-top: 100px solid #bb8bdb;
+  transform-origin: top;
+  transition: .7s;
+  z-index: 3;
 }
 
-.envelope::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    border-left: 125px solid transparent;
-    border-right: 125px solid transparent;
-    border-top: 100px solid #e68da2;
-    transform-origin: top;
-    transition: .6s;
-    z-index: 3;
+.envelope.open:before {
+  transform: rotateX(180deg);
+  z-index: 0;
 }
 
-.envelope.open::before {
-    transform: rotateX(180deg);
-    z-index: 0;
-}
-
-.envelope::after {
-    content: "❤️";
-    position: absolute;
-    top: 65px;
-    left: 105px;
-    font-size: 35px;
-    z-index: 4;
+.envelope:after {
+  content: "💜";
+  position: absolute;
+  top: 65px;
+  left: 112px;
+  font-size: 35px;
+  z-index: 4;
 }
 
 .letter {
-    position: absolute;
-    background: #fff5e8;
-    color: #4b3040;
-    padding: 20px;
-    width: 215px;
-    height: 120px;
-    top: 10px;
-    left: 17px;
-    border-radius: 5px;
-    font-family: 'Playfair Display', serif;
-    font-size: 17px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    transition: .8s;
-    z-index: 1;
+  position: absolute;
+  width: 220px;
+  height: 130px;
+  left: 20px;
+  top: 10px;
+  background: #f4eaff;
+  color: #43265c;
+  display: grid;
+  place-items: center;
+  font-family: 'Playfair Display', serif;
+  padding: 15px;
+  transition: .8s;
+  border-radius: 5px;
 }
 
 .envelope.open .letter {
-    transform: translateY(-110px);
-    height: 170px;
+  transform: translateY(-110px);
+  height: 170px;
 }
-
-.envelope-hint {
-    font-size: 12px;
-    color: #c6b8ce;
-}
-
-/* LETTER MESSAGE */
 
 .letter-content {
-    display: none;
-    max-width: 520px;
-    padding: 30px;
-    background: #fff4e8;
-    color: #503344;
-    border-radius: 18px;
-    line-height: 2;
-    font-family: 'Playfair Display', serif;
-    margin-top: 25px;
-    animation: appear .7s ease;
+  display: none;
+  max-width: 550px;
+  padding: 30px;
+  background: #f4eaff;
+  color: #422956;
+  line-height: 2;
+  border-radius: 15px;
+  font-family: 'Playfair Display', serif;
+  animation: screenIn .7s;
 }
 
-.letter-content.show {
-    display: block;
-}
+.letter-content.show { display: block; }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-/* MEMORIES */
+/* MEMORY VAULT */
 
 .memory-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    width: 100%;
-    max-width: 480px;
-    margin: 30px auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  max-width: 500px;
+  width: 100%;
+  margin: 30px auto;
 }
 
 .memory {
-    background: #2a2132;
-    border: 1px solid #6d526b;
-    border-radius: 15px;
-    overflow: hidden;
-    padding-bottom: 12px;
+  background: #21182f;
+  border: 1px solid #49305f;
+  border-radius: 12px;
+  padding: 8px;
+  transform: rotate(-1deg);
+}
+
+.memory:nth-child(even) {
+  transform: rotate(2deg);
 }
 
 .memory img {
-    width: 100%;
-    height: 155px;
-    object-fit: cover;
-    display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
 .memory p {
-    font-size: 12px;
-    padding: 10px 5px 0;
-    color: #e7c7d8;
+  color: #d8baff;
+  font-size: 11px;
+  padding: 10px 0;
+}
+
+/* TIMELINE */
+
+.timeline {
+  width: 100%;
+  max-width: 520px;
+  text-align: left;
+  margin-top: 30px;
+}
+
+.event {
+  border-left: 2px solid #9863d5;
+  padding: 5px 0 30px 25px;
+  position: relative;
+}
+
+.event:before {
+  content: "💜";
+  position: absolute;
+  left: -13px;
+  top: 0;
+  font-size: 16px;
+}
+
+.event h3 {
+  color: #cba1ff;
+  margin-bottom: 8px;
+}
+
+.event p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* AUDIO */
+
+.audio-card {
+  max-width: 420px;
+  width: 100%;
+  background: #21182f;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  margin-top: 30px;
+}
+
+.audio-icon {
+  font-size: 50px;
+  margin-bottom: 15px;
+}
+
+audio {
+  width: 100%;
+  margin-top: 20px;
 }
 
 /* COUNTDOWN */
 
 .countdown {
-    display: flex;
-    gap: 12px;
-    margin: 30px 0;
-    justify-content: center;
-    flex-wrap: wrap;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 35px 0;
 }
 
-.time-box {
-    background: #292035;
-    border: 1px solid #70556d;
-    padding: 17px 13px;
-    border-radius: 12px;
-    min-width: 70px;
+.time {
+  min-width: 70px;
+  background: #21182f;
+  border: 1px solid #69498a;
+  border-radius: 12px;
+  padding: 15px 10px;
 }
 
-.time-box strong {
-    display: block;
-    font-size: 25px;
-    color: #f5c879;
+.time strong {
+  display: block;
+  font-size: 25px;
+  color: #d6b3ff;
 }
 
-.time-box span {
-    font-size: 10px;
-    color: #c6b8ce;
+.time span {
+  font-size: 9px;
+  color: var(--muted);
 }
 
 /* FINAL */
 
-.final-message {
-    max-width: 550px;
-    padding: 35px 25px;
-    background: #241b2c;
-    border: 1px solid #80616e;
-    border-radius: 20px;
-    line-height: 2;
-    margin: 25px 0;
+.final-card {
+  max-width: 560px;
+  background: #1c142a;
+  border: 1px solid #79539b;
+  padding: 35px 25px;
+  border-radius: 20px;
+  line-height: 2;
+  margin-top: 30px;
 }
 
-.final-message h2 {
-    font-size: 30px;
-    color: #f5c879;
-    margin-bottom: 15px;
+.final-card h2 {
+  color: #c99cff;
+  margin-bottom: 20px;
 }
 
-.heart-float {
-    position: fixed;
-    bottom: -30px;
-    animation: floatUp 5s linear forwards;
-    pointer-events: none;
-    z-index: 10;
+/* SECRET */
+
+.secret {
+  margin-top: 40px;
+  color: #6d5980;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.secret:hover { color: #d6b3ff; }
+
+#secretMessage {
+  display: none;
+  color: #e4caff;
+  margin-top: 20px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  animation: screenIn .6s;
+}
+
+/* FLOATING HEARTS */
+
+.float {
+  position: fixed;
+  bottom: -30px;
+  pointer-events: none;
+  z-index: 100;
+  animation: floatUp 5s linear forwards;
 }
 
 @keyframes floatUp {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
 }
 
-.footer {
-    margin-top: 35px;
-    font-size: 11px;
-    color: #aa96ad;
+/* MUSIC */
+
+.music-control {
+  position: fixed;
+  bottom: 20px;
+  right: 18px;
+  z-index: 100;
+  border: 1px solid #77559a;
+  background: #21172fee;
+  color: white;
+  border-radius: 30px;
+  padding: 12px 16px;
+  font-size: 11px;
+  display: none;
+}
+
+.music-control.visible {
+  display: block;
+}
+
+footer {
+  color: #81718f;
+  font-size: 10px;
+  margin-top: 35px;
 }
 
 @media(max-width: 480px) {
-    .login-card { padding: 35px 20px; }
-    .big-title { font-size: 43px; }
-    .memory img { height: 120px; }
-    .letter-content { padding: 20px; }
+  .card { padding: 30px 20px; }
+  .memory img { height: 120px; }
+  .letter-content { padding: 20px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="stars" id="stars"></div>
+<div id="stars"></div>
+<div class="aurora"></div>
 
-<!-- SCREEN 1: LOGIN -->
+<header class="topbar" id="topbar">
+  <span class="brand">LOVE 💜</span>
+  <button class="nav-button" onclick="goBack()">← Back</button>
+</header>
+
+<button class="music-control" id="musicButton"
+  onclick="toggleMusic()">♫ Play music</button>
+
+<!-- LOGIN -->
 
 <section class="screen active" id="login">
 
-    <div class="login-card">
+  <div class="card">
 
-        <div class="heart">💌</div>
+    <div class="heart">💜</div>
 
-        <p class="gold">A LITTLE SOMETHING FOR YOU</p>
+    <p class="tag">A SECRET WORLD FOR TWO</p>
 
-        <h1>Hey, <span class="gold">My Love.</span></h1>
+    <h1>Hey, <span class="purple">Love.</span></h1>
 
-        <p class="subtitle">
-            Before you enter, I need to know something...
-            Are you really the person this surprise is for?
-        </p>
+    <p class="subtitle">
+      Somewhere between all the stars,
+      there's a little world I made just for you.
+      But first, prove that you're my person.
+    </p>
 
-        <input
-            type="password"
-            id="password"
-            placeholder="••••••"
-            maxlength="6"
-            inputmode="numeric"
-        >
+    <input type="password" id="password"
+      placeholder="••••••"
+      maxlength="6"
+      inputmode="numeric"
+      autocomplete="off">
 
-        <button class="btn" onclick="login()">
-            Unlock My Surprise ❤️
-        </button>
+    <button class="btn" onclick="login()">
+      Enter Our Little World 💜
+    </button>
 
-        <p id="error"></p>
+    <p id="error"></p>
 
-        <p class="small">Hint: A date that means something to us. 🤫</p>
+    <p class="small">
+      Hint: A date only we understand.
+    </p>
 
-    </div>
+  </div>
 
 </section>
 
-<!-- SCREEN 2: WELCOME -->
+<!-- WELCOME -->
 
 <section class="screen" id="welcome">
 
-    <p class="gold">ACCESS GRANTED ✨</p>
+  <p class="tag">ACCESS GRANTED ✨</p>
 
-    <h1 class="big-title">
-        Well, look who's<br>
-        <span class="gold">finally here.</span>
-    </h1>
+  <h1>
+    Welcome back,<br>
+    <span class="purple">my Love.</span>
+  </h1>
+
+  <p class="subtitle">
+    You made it through the first door.
+    But this isn't just a website.
+
+    It's a little journey through us,
+    through everything we've been,
+    and everything we still have to become.
+  </p>
+
+  <p class="subtitle">
+    Ready to relive our little roller coaster?
+  </p>
+
+  <button class="btn" onclick="show('quiz')">
+    Let's begin our story →
+  </button>
+
+</section>
+
+<!-- QUIZ -->
+
+<section class="screen" id="quiz">
+
+  <div class="card">
+
+    <p class="tag">LEVEL 01 • THE HEART TEST</p>
+
+    <h2>One little question...</h2>
 
     <p class="subtitle">
-        Congratulations! You found your way in.
-        But there's something waiting for you...
-        and it's not what you expect.
+      After all the unexpected turns, ups and downs,
+      what's the one thing that makes our journey special?
     </p>
 
-    <button class="btn" style="margin-top:35px"
-        onclick="showScreen('puzzle')">
-        Let's see what's inside →
+    <div class="choices">
+
+      <button class="choice" onclick="wrong()">
+        A. Having a perfect relationship.
+      </button>
+
+      <button class="choice" onclick="correct()">
+        B. Choosing each other even when things get hard. 💜
+      </button>
+
+      <button class="choice" onclick="wrong()">
+        C. Never having disagreements.
+      </button>
+
+    </div>
+
+    <p id="quizResult"></p>
+
+  </div>
+
+</section>
+
+<!-- SECRET CLUE -->
+
+<section class="screen" id="clue">
+
+  <p class="tag">LEVEL 02 • A SECRET BETWEEN US</p>
+
+  <h1>
+    Some things<br>
+    <span class="purple">only we know.</span>
+  </h1>
+
+  <p class="subtitle">
+    Before you continue, solve this little mystery.
+    What word do we call each other?
+  </p>
+
+  <div class="clue-box">
+
+    <h2>_ _ _ _</h2>
+
+    <input id="clueInput" type="text"
+      placeholder="Enter the secret word"
+      maxlength="20"
+      style="letter-spacing:2px">
+
+    <button class="btn" onclick="checkClue()">
+      Unlock the next chapter
     </button>
 
-    <p class="scroll-hint">A little adventure awaits ↓</p>
+    <p id="clueResult"></p>
+
+  </div>
 
 </section>
 
-<!-- SCREEN 3: PUZZLE -->
+<!-- LETTER -->
 
-<section class="screen" id="puzzle">
+<section class="screen" id="letterScreen">
 
-    <div class="puzzle-card">
+  <p class="tag">LEVEL 03 • WORDS FROM MY HEART</p>
 
-        <p class="gold">LEVEL 01 • A LITTLE TEST</p>
+  <h1>
+    Something I<br>
+    <span class="purple">never want to forget.</span>
+  </h1>
 
-        <h2>One little question...</h2>
+  <p class="subtitle">
+    Some feelings are too important to leave unsaid.
+    So I put mine in a letter.
+  </p>
 
-        <p class="subtitle">
-            Out of all the places in the world,
-            where would I choose to be?
-        </p>
-
-        <div class="choices">
-
-            <button class="choice" onclick="wrongAnswer()">
-                A. Somewhere expensive 🌆
-            </button>
-
-            <button class="choice" onclick="correctAnswer()">
-                B. Anywhere, as long as it's with you ❤️
-            </button>
-
-            <button class="choice" onclick="wrongAnswer()">
-                C. Somewhere with unlimited food 🍕
-            </button>
-
-        </div>
-
-        <p id="puzzleMessage"></p>
-
+  <div class="envelope" id="envelope"
+    onclick="openLetter()">
+    <div class="letter">
+      To my favorite person 💜
     </div>
+  </div>
 
-</section>
+  <p class="small" id="letterHint">
+    Tap the envelope to open it.
+  </p>
 
-<!-- SCREEN 4: ENVELOPE -->
+  <div class="letter-content" id="letterContent">
 
-<section class="screen" id="envelopeScreen">
+    <h2>Dear Love,</h2>
 
-    <p class="gold">LEVEL 02 • SOMETHING SPECIAL</p>
+    <p>
+      If there's one thing I learned from this year,
+      it's that love isn't always a straight road.
+      Sometimes it's a roller coaster.
+      <br><br>
 
-    <h1 class="big-title">You've found<br> <span class="gold">a letter.</span></h1>
+      We had our beautiful highs, unexpected turns,
+      difficult moments, misunderstandings,
+      and days when things weren't as easy as we hoped.
+      There were moments that made us smile,
+      and moments that tested our patience.
+      <br><br>
 
-    <p class="subtitle">
-        I could just tell you what I feel...
-        but where's the fun in that?
+      But you know what?
+
+      Despite all the twists and turns,
+      I'm still grateful that I got to experience
+      this chapter with you.
+      <br><br>
+
+      I don't want us to be perfect.
+      I just want us to keep learning,
+      understanding, growing, and choosing
+      to be better for each other.
+      <br><br>
+
+      Thank you for every laugh, every conversation,
+      every little effort, and every memory
+      that made this year ours.
+      <br><br>
+
+      Whatever the next chapter brings,
+      I hope we face it with more patience,
+      more understanding, and even more love.
+      <br><br>
+
+      <b>You're still my favorite adventure.</b>
+      <br><br>
+
+      With all my heart,<br>
+      Your Love. 💜
     </p>
 
-    <div class="envelope" id="envelope" onclick="openLetter()">
+    <button class="btn" onclick="show('memories')">
+      Continue our story →
+    </button>
 
-        <div class="letter">
-            A letter for my favorite person...
-        </div>
-
-    </div>
-
-    <p class="envelope-hint" id="envelopeHint">
-        Tap the envelope to open it 💗
-    </p>
-
-    <div class="letter-content" id="letterContent">
-
-        <h2>To My Favorite Person,</h2>
-
-        <p>
-            As another year comes to an end, I just want you
-            to know how grateful I am that you're part of my life.
-            You make ordinary days feel special, and even the
-            simplest moments become memories worth keeping.
-            <br><br>
-            I may not always have the perfect words,
-            but I hope you never doubt how much you mean to me.
-            <br><br>
-            Thank you for being you.
-            I'm looking forward to more laughs, adventures,
-            random moments, and beautiful memories with you.
-            <br><br>
-            <b>With all my love, ❤️</b>
-        </p>
-
-        <button class="btn" style="margin-top:20px"
-            onclick="showScreen('memories')">
-            There's more... →
-        </button>
-
-    </div>
+  </div>
 
 </section>
 
-<!-- SCREEN 5: MEMORIES -->
+<!-- MEMORY VAULT -->
 
 <section class="screen" id="memories">
 
-    <p class="gold">LEVEL 03 • OUR LITTLE WORLD</p>
+  <p class="tag">LEVEL 04 • MEMORY VAULT</p>
 
-    <h1 class="big-title">
-        Little moments,<br>
-        <span class="gold">big memories.</span>
-    </h1>
+  <h1>
+    Our little<br>
+    <span class="purple">universe.</span>
+  </h1>
 
-    <p class="subtitle">
-        Every picture tells a story.
-        Here's to the moments I never want to forget.
-    </p>
+  <p class="subtitle">
+    If only pictures could talk,
+    they'd tell you how much these moments mean to me.
+  </p>
 
-    <div class="memory-grid">
+  <div class="memory-grid">
 
-        <!-- REPLACE THESE WITH YOUR OWN PHOTOS -->
-
-        <div class="memory">
-            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500"
-                alt="Romantic memory">
-            <p>Our favorite moments ❤️</p>
-        </div>
-
-        <div class="memory">
-            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=500"
-                alt="Couple memory">
-            <p>Just you and me 💗</p>
-        </div>
-
-        <div class="memory">
-            <img src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?w=500"
-                alt="Happy memories">
-            <p>Our happiest days ✨</p>
-        </div>
-
-        <div class="memory">
-            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=500"
-                alt="Together">
-            <p>More memories to come 🥂</p>
-        </div>
-
+    <div class="memory">
+      <img src="memory1.jpg" alt="Our memory one">
+      <p>One of my favorite moments 💜</p>
     </div>
 
-    <button class="btn" onclick="showScreen('countdown')">
-        One last surprise →
-    </button>
+    <div class="memory">
+      <img src="memory2.jpg" alt="Our memory two">
+      <p>That unforgettable day ✨</p>
+    </div>
+
+    <div class="memory">
+      <img src="memory3.jpg" alt="Our memory three">
+      <p>Just us being us 🥹</p>
+    </div>
+
+    <div class="memory">
+      <img src="memory4.jpg" alt="Our memory four">
+      <p>More memories to make 💗</p>
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="show('timeline')">
+    Turn the next page →
+  </button>
 
 </section>
 
-<!-- SCREEN 6: COUNTDOWN -->
+<!-- TIMELINE -->
+
+<section class="screen" id="timeline">
+
+  <p class="tag">LEVEL 05 • OUR CHAPTERS</p>
+
+  <h1>
+    Every turn<br>
+    <span class="purple">meant something.</span>
+  </h1>
+
+  <p class="subtitle">
+    Our year wasn't perfect, but every chapter
+    helped write the story we have today.
+  </p>
+
+  <div class="timeline">
+
+    <div class="event">
+      <h3>The Beginning 🌱</h3>
+      <p>
+        The little moments, the conversations,
+        and the memories that started our story.
+      </p>
+    </div>
+
+    <div class="event">
+      <h3>The Beautiful Highs 🌈</h3>
+      <p>
+        The days that made everything feel lighter.
+        The laughs, happiness, and moments
+        I wish I could replay.
+      </p>
+    </div>
+
+    <div class="event">
+      <h3>The Unexpected Turns 🎢</h3>
+      <p>
+        The difficult moments that taught us
+        about patience, understanding,
+        and the importance of communication.
+      </p>
+    </div>
+
+    <div class="event">
+      <h3>Still Here, Still Growing 💜</h3>
+      <p>
+        We may have had our ups and downs,
+        but there's still so much more
+        waiting for us.
+      </p>
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="show('audio')">
+    I have something for you...
+  </button>
+
+</section>
+
+<!-- AUDIO -->
+
+<section class="screen" id="audio">
+
+  <p class="tag">LEVEL 06 • A VOICE JUST FOR YOU</p>
+
+  <h1>
+    Close your eyes.<br>
+    <span class="purple">Listen to me.</span>
+  </h1>
+
+  <p class="subtitle">
+    Sometimes reading words isn't enough.
+    So here's a little piece of me, just for you.
+  </p>
+
+  <div class="audio-card">
+
+    <div class="audio-icon">🎧💜</div>
+
+    <h2>A message from your Love</h2>
+
+    <p class="small">
+      A little voice note made especially for you.
+    </p>
+
+    <audio controls preload="none">
+      <source src="love-message.mp3" type="audio/mpeg">
+      Your browser does not support audio.
+    </audio>
+
+    <p class="small">
+      P.S. Listen until the very end. 🥹
+    </p>
+
+  </div>
+
+  <button class="btn" onclick="show('countdown')">
+    One last chapter →
+  </button>
+
+</section>
+
+<!-- COUNTDOWN -->
 
 <section class="screen" id="countdown">
 
-    <p class="gold">THE NEXT CHAPTER BEGINS</p>
+  <p class="tag">A NEW CHAPTER IS WAITING</p>
 
-    <h1 class="big-title">
-        Counting down<br>
-        to <span class="gold">2027.</span>
-    </h1>
+  <h1>
+    Goodbye,<br>
+    <span class="purple">2026.</span>
+  </h1>
 
-    <p class="subtitle">
-        Another year, another chapter.
-        And hopefully, countless beautiful moments together.
-    </p>
+  <p class="subtitle">
+    Another year of lessons, memories,
+    unexpected turns, and moments we'll never forget.
+    Now, let's welcome something new.
+  </p>
 
-    <div class="countdown">
+  <div class="countdown">
 
-        <div class="time-box">
-            <strong id="days">00</strong>
-            <span>DAYS</span>
-        </div>
-
-        <div class="time-box">
-            <strong id="hours">00</strong>
-            <span>HOURS</span>
-        </div>
-
-        <div class="time-box">
-            <strong id="minutes">00</strong>
-            <span>MINUTES</span>
-        </div>
-
-        <div class="time-box">
-            <strong id="seconds">00</strong>
-            <span>SECONDS</span>
-        </div>
-
+    <div class="time">
+      <strong id="days">00</strong>
+      <span>DAYS</span>
     </div>
 
-    <button class="btn" onclick="showScreen('final')">
-        Open your final surprise 🎆
-    </button>
+    <div class="time">
+      <strong id="hours">00</strong>
+      <span>HOURS</span>
+    </div>
+
+    <div class="time">
+      <strong id="minutes">00</strong>
+      <span>MINUTES</span>
+    </div>
+
+    <div class="time">
+      <strong id="seconds">00</strong>
+      <span>SECONDS</span>
+    </div>
+
+  </div>
+
+  <button class="btn" onclick="show('final')">
+    Reveal the final surprise 🎆
+  </button>
 
 </section>
 
-<!-- SCREEN 7: FINAL SURPRISE -->
+<!-- FINAL -->
 
 <section class="screen" id="final">
 
-    <p class="gold">HAPPY NEW YEAR, MY LOVE ✨</p>
+  <p class="tag">OUR NEXT CHAPTER STARTS NOW</p>
 
-    <h1 class="big-title">
-        Hello,<br>
-        <span class="gold">2027! ❤️</span>
-    </h1>
+  <h1>
+    Happy New Year,<br>
+    <span class="purple">Love. 💜</span>
+  </h1>
 
-    <div class="final-message">
+  <div class="final-card">
 
-        <h2>My New Year's Wish</h2>
+    <h2>My Wish for Us</h2>
 
-        <p>
-            I don't know what this new year will bring,
-            but one thing I hope for is that we continue
-            choosing each other through every season.
-            <br><br>
+    <p>
+      To my Love,
+      <br><br>
 
-            May this year bring us more happiness,
-            more adventures, more reasons to smile,
-            and more memories that we'll look back on
-            someday with the biggest smiles.
-            <br><br>
+      As we leave another year behind,
+      I just want to say thank you for being
+      part of my story.
+      <br><br>
 
-            If there's one thing I want to carry
-            into this new year, it's you.
-            <br><br>
+      We might not know what 2027 has in store.
+      There may be more unexpected turns,
+      challenges, and moments that we won't see coming.
+      <br><br>
 
-            <span class="gold">
-                Here's to us, to love, and to everything
-                waiting for us. 🥂
-            </span>
+      But I hope this new chapter gives us
+      more reasons to smile, more beautiful memories,
+      more patience when things get difficult,
+      and more opportunities to understand each other.
+      <br><br>
 
-            <br><br>
+      I hope we continue growing, not just individually,
+      but together. I hope we never stop appreciating
+      the little things and never forget why
+      this journey means so much.
+      <br><br>
 
-            I LOVE YOU! ❤️
-        </p>
+      I don't need a perfect year.
+      I just hope for a year where we keep
+      making beautiful memories and choosing
+      to be part of each other's lives.
+      <br><br>
 
-    </div>
+      Thank you for being my favorite person
+      and my favorite adventure.
+      <br><br>
 
-    <button class="btn" onclick="celebrate()">
-        Click for a little magic 🎆
-    </button>
+      <span class="purple">
+        No matter how many twists and turns
+        life gives us, I hope we never forget
+        the beauty of our journey.
+      </span>
+      <br><br>
 
-    <p class="footer">
-        Made with love, just for you. ❤️
-        <br>
-        One website. One special person. Endless memories.
+      Happy New Year, Love.
+      <br>
+      I love you. Always. 💜
     </p>
+
+  </div>
+
+  <button class="btn" onclick="celebrate()">
+    Make a wish with me ✨
+  </button>
+
+  <p class="secret" onclick="revealSecret()">
+    Psst... there's still one more secret.
+  </p>
+
+  <p id="secretMessage">
+    If I could choose all over again,
+    I'd still want to meet you.
+    <br><br>
+    You're my favorite plot twist. 💜
+  </p>
+
+  <footer>
+    Created with love, for my one and only Love.
+    <br>
+    Our story doesn't end here.
+  </footer>
 
 </section>
 
 <script>
 
-// ===================================
-// PASSWORD LOGIN
-// ===================================
+// =================================
+// SETTINGS
+// =================================
 
-const SECRET_PASSWORD = "040926";
+const PASSWORD = "040926";
+
+let currentScreen = "login";
+let historyStack = [];
+let letterOpened = false;
+let musicPlaying = false;
+
+// =================================
+// LOGIN
+// =================================
 
 function login() {
 
-    const entered = document.getElementById("password").value;
-    const error = document.getElementById("error");
+  const value = document.getElementById("password").value;
 
-    if (entered === SECRET_PASSWORD) {
+  if (value === PASSWORD) {
 
-        error.textContent = "";
+    document.getElementById("error").textContent = "";
 
-        showScreen("welcome");
+    show("welcome");
 
-    } else {
+    document.getElementById("topbar").classList.add("visible");
 
-        error.textContent =
-            "Hmm... that's not it. Try remembering our special date. 💗";
+    document.getElementById("musicButton").classList.add("visible");
 
-        document.getElementById("password").value = "";
+  } else {
 
-    }
+    document.getElementById("error").textContent =
+      "Not quite, Love. Try again. 💜";
+
+    document.getElementById("password").value = "";
+
+  }
 
 }
-
-// Allow Enter key to login
 
 document.getElementById("password")
-    .addEventListener("keydown", function(e) {
+.addEventListener("keydown", e => {
+  if (e.key === "Enter") login();
+});
 
-        if (e.key === "Enter") login();
-
-    });
-
-// ===================================
+// =================================
 // SCREEN NAVIGATION
-// ===================================
+// =================================
 
-function showScreen(id) {
+function show(id) {
 
-    document.querySelectorAll(".screen").forEach(screen => {
+  if (id === currentScreen) return;
 
-        screen.classList.remove("active");
+  historyStack.push(currentScreen);
 
-    });
+  currentScreen = id;
 
-    document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.remove("active");
+  });
 
-    window.scrollTo(0, 0);
+  document.getElementById(id).classList.add("active");
 
-}
-
-// ===================================
-// PUZZLE
-// ===================================
-
-function wrongAnswer() {
-
-    document.getElementById("puzzleMessage").textContent =
-        "Are you sure? Think about it again. 🤭";
+  window.scrollTo({top: 0, behavior: "smooth"});
 
 }
 
-function correctAnswer() {
+function goBack() {
 
-    document.getElementById("puzzleMessage").textContent =
-        "Correct! You know the answer. ❤️";
+  if (!historyStack.length) return;
 
-    setTimeout(() => {
+  const previous = historyStack.pop();
 
-        showScreen("envelopeScreen");
+  currentScreen = previous;
 
-    }, 1300);
+  document.querySelectorAll(".screen").forEach(s => {
+    s.classList.remove("active");
+  });
+
+  document.getElementById(previous).classList.add("active");
+
+  window.scrollTo({top: 0, behavior: "smooth"});
 
 }
 
-// ===================================
+// =================================
+// QUIZ
+// =================================
+
+function wrong() {
+
+  document.getElementById("quizResult").textContent =
+    "Think about what really matters to us, Love. 🥹";
+
+}
+
+function correct() {
+
+  document.getElementById("quizResult").textContent =
+    "Exactly. Love is not about perfection. It's about growing together. 💜";
+
+  setTimeout(() => show("clue"), 1800);
+
+}
+
+// =================================
+// SECRET CLUE
+// =================================
+
+function checkClue() {
+
+  const value = document.getElementById("clueInput")
+    .value.trim().toLowerCase();
+
+  if (value === "love") {
+
+    document.getElementById("clueResult").textContent =
+      "You got it! That's our little word. 💜";
+
+    setTimeout(() => show("letterScreen"), 1200);
+
+  } else {
+
+    document.getElementById("clueResult").textContent =
+      "One more try, my favorite person. 🤭";
+
+  }
+
+}
+
+// =================================
 // LOVE LETTER
-// ===================================
-
-let letterOpened = false;
+// =================================
 
 function openLetter() {
 
-    if (letterOpened) return;
+  if (letterOpened) return;
 
-    letterOpened = true;
+  letterOpened = true;
 
-    document.getElementById("envelope").classList.add("open");
+  document.getElementById("envelope").classList.add("open");
 
-    document.getElementById("envelopeHint").textContent =
-        "Your letter is waiting below... 💌";
+  document.getElementById("letterHint").textContent =
+    "Your letter is opening... 💌";
 
-    setTimeout(() => {
+  setTimeout(() => {
 
-        document.getElementById("letterContent")
-            .classList.add("show");
+    document.getElementById("letterContent")
+      .classList.add("show");
 
-    }, 800);
+  }, 800);
 
 }
 
-// ===================================
-// NEW YEAR COUNTDOWN
-// Philippines time (UTC+8)
-// ===================================
+// =================================
+// COUNTDOWN - PHILIPPINES
+// =================================
 
 function updateCountdown() {
 
-    const target = new Date("2027-01-01T00:00:00+08:00");
+  const target = new Date("2027-01-01T00:00:00+08:00");
 
-    const now = new Date();
+  const diff = target.getTime() - Date.now();
 
-    let difference = target - now;
+  if (diff <= 0) {
 
-    if (difference <= 0) {
+    document.querySelector(".countdown").innerHTML =
+      "<h2 class='purple'>HAPPY NEW YEAR 2027! 🎆</h2>";
 
-        document.querySelector(".countdown").innerHTML =
-            "<h2 class='gold'>HAPPY NEW YEAR 2027! 🎆</h2>";
+    return;
 
-        return;
+  }
 
-    }
+  document.getElementById("days").textContent =
+    Math.floor(diff / 86400000);
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+  document.getElementById("hours").textContent =
+    String(Math.floor(diff / 3600000) % 24).padStart(2, "0");
 
-    const hours = Math.floor(
-        (difference / (1000 * 60 * 60)) % 24
-    );
+  document.getElementById("minutes").textContent =
+    String(Math.floor(diff / 60000) % 60).padStart(2, "0");
 
-    const minutes = Math.floor(
-        (difference / (1000 * 60)) % 60
-    );
-
-    const seconds = Math.floor(
-        (difference / 1000) % 60
-    );
-
-    document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
-
-    document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
-
-    document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
-
-    document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
+  document.getElementById("seconds").textContent =
+    String(Math.floor(diff / 1000) % 60).padStart(2, "0");
 
 }
 
@@ -894,62 +1299,119 @@ updateCountdown();
 
 setInterval(updateCountdown, 1000);
 
-// ===================================
-// BACKGROUND STARS
-// ===================================
+// =================================
+// GALAXY STARS
+// =================================
 
 const stars = document.getElementById("stars");
 
-for (let i = 0; i < 65; i++) {
+for (let i = 0; i < 100; i++) {
 
-    const star = document.createElement("span");
+  const star = document.createElement("span");
 
-    star.className = "star";
+  star.className = "star";
 
-    star.textContent = "✦";
+  star.textContent = "✦";
 
-    star.style.left = Math.random() * 100 + "%";
+  star.style.left = Math.random() * 100 + "%";
 
-    star.style.top = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
 
-    star.style.fontSize = (Math.random() * 10 + 5) + "px";
+  star.style.fontSize =
+    (Math.random() * 10 + 5) + "px";
 
-    star.style.animationDelay = Math.random() * 3 + "s";
+  star.style.animationDelay =
+    Math.random() * 3 + "s";
 
-    stars.appendChild(star);
+  stars.appendChild(star);
 
 }
 
-// ===================================
-// FINAL CELEBRATION
-// ===================================
+// =================================
+// CELEBRATION
+// =================================
 
 function celebrate() {
 
-    const symbols = ["❤️", "💗", "✨", "💖", "🎆", "💕"];
+  const symbols = ["💜", "✨", "💗", "🌙", "🎆", "💖"];
 
-    for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 80; i++) {
 
-        const item = document.createElement("span");
+    const element = document.createElement("span");
 
-        item.className = "heart-float";
+    element.className = "float";
 
-        item.textContent =
-            symbols[Math.floor(Math.random() * symbols.length)];
+    element.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
 
-        item.style.left = Math.random() * 100 + "vw";
+    element.style.left = Math.random() * 100 + "vw";
 
-        item.style.fontSize =
-            (Math.random() * 20 + 15) + "px";
+    element.style.fontSize =
+      (Math.random() * 20 + 15) + "px";
 
-        item.style.animationDuration =
-            (Math.random() * 3 + 3) + "s";
+    element.style.animationDuration =
+      (Math.random() * 3 + 3) + "s";
 
-        document.body.appendChild(item);
+    document.body.appendChild(element);
 
-        setTimeout(() => item.remove(), 6000);
+    setTimeout(() => element.remove(), 6500);
 
-    }
+  }
+
+}
+
+// =================================
+// EASTER EGG
+// =================================
+
+function revealSecret() {
+
+  const message = document.getElementById("secretMessage");
+
+  message.style.display = "block";
+
+  celebrate();
+
+}
+
+// =================================
+// OPTIONAL BACKGROUND MUSIC
+// =================================
+
+// Add a music file named background-music.mp3
+// to your repository to activate this feature.
+
+const music = new Audio("background-music.mp3");
+
+music.loop = true;
+music.volume = 0.25;
+
+function toggleMusic() {
+
+  const button = document.getElementById("musicButton");
+
+  if (!musicPlaying) {
+
+    music.play().then(() => {
+
+      musicPlaying = true;
+      button.textContent = "♫ Pause music";
+
+    }).catch(() => {
+
+      button.textContent = "Music unavailable";
+
+    });
+
+  } else {
+
+    music.pause();
+
+    musicPlaying = false;
+
+    button.textContent = "♫ Play music";
+
+  }
 
 }
 
