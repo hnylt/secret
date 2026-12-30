@@ -2,9 +2,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#8b5cf6" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8b5cf6">
   <title>A Little Surprise For You 💜</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,10 +15,9 @@
     :root {
       --purple: #8b5cf6;
       --purple-dark: #6d28d9;
-      --purple-light: #c4b5fd;
       --black: #171323;
       --white: #ffffff;
-      --glass: rgba(255, 255, 255, 0.78);
+      --glass: rgba(255, 255, 255, 0.85);
     }
 
     * {
@@ -71,7 +70,7 @@
       display: none;
       position: relative;
       z-index: 1;
-      padding: 35px 20px;
+      padding: 35px 20px 100px;
       align-items: center;
       justify-content: center;
     }
@@ -127,13 +126,8 @@
       margin-bottom: 20px;
     }
 
-    .white-text {
-      color: white;
-    }
-
-    .purple-text {
-      color: var(--purple-dark);
-    }
+    .black-text { color: #171323; }
+    .purple-text { color: var(--purple-dark); }
 
     .main-btn {
       border: none;
@@ -151,16 +145,6 @@
     .main-btn:hover {
       background: #4c1d95;
       transform: translateY(-3px);
-    }
-
-    .secondary-btn {
-      background: white;
-      color: var(--purple-dark);
-      border: 1px solid var(--purple-dark);
-    }
-
-    .secondary-btn:hover {
-      background: #ede9fe;
     }
 
     .password-input {
@@ -265,9 +249,7 @@
       text-align: center;
     }
 
-    .letter p {
-      margin-bottom: 15px;
-    }
+    .letter p { margin-bottom: 15px; }
 
     .envelope {
       font-size: 5rem;
@@ -336,8 +318,54 @@
       margin-top: 25px;
     }
 
+    /* Back and next buttons */
+    .navigation {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 25px;
+    }
+
     .back-btn {
-      margin-top: 15px;
+      background: white;
+      color: var(--purple-dark);
+      border: 2px solid var(--purple-dark);
+    }
+
+    .back-btn:hover {
+      background: #ede9fe;
+    }
+
+    /* Background music player */
+    .music-player {
+      position: fixed;
+      bottom: 15px;
+      right: 15px;
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 15px;
+      background: rgba(255,255,255,.95);
+      border: 1px solid white;
+      border-radius: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    }
+
+    .music-player button {
+      border: none;
+      background: var(--purple-dark);
+      color: white;
+      padding: 9px 15px;
+      border-radius: 20px;
+      font-weight: 700;
+    }
+
+    .music-player span {
+      color: var(--black);
+      font-size: .8rem;
+      font-weight: 700;
     }
 
     .celebration {
@@ -346,19 +374,32 @@
       margin: 15px;
     }
 
+    /* Falling kiss animation */
+    .falling-kiss {
+      position: fixed;
+      top: -60px;
+      z-index: 9999;
+      pointer-events: none;
+      animation: kissFall linear forwards;
+      user-select: none;
+    }
+
+    @keyframes kissFall {
+      0% {
+        transform: translateY(-5vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(115vh) rotate(360deg);
+        opacity: .85;
+      }
+    }
+
     @media (max-width: 480px) {
-      .card {
-        padding: 30px 20px;
-      }
-
-      .gallery img {
-        height: 145px;
-      }
-
-      .time-box {
-        min-width: 65px;
-        padding: 12px 8px;
-      }
+      .card { padding: 30px 20px; }
+      .gallery img { height: 145px; }
+      .time-box { min-width: 65px; padding: 12px 8px; }
+      .music-player { bottom: 10px; right: 10px; }
     }
   </style>
 </head>
@@ -366,6 +407,16 @@
 <body>
 
   <div class="stars" id="stars"></div>
+
+  <!-- BACKGROUND MUSIC -->
+  <audio id="backgroundMusic" loop>
+    <source src="background-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="music-player" id="musicPlayer">
+    <span>Our Music 💜</span>
+    <button id="musicToggle" onclick="toggleMusic()">▶ Play</button>
+  </div>
 
   <!-- LOGIN -->
   <section class="screen active" id="login">
@@ -375,15 +426,10 @@
       <h1>Hey, Love.</h1>
       <p>Before you enter, there's something special waiting for you.</p>
 
-      <input
-        type="password"
-        id="password"
-        class="password-input"
-        placeholder="Enter our secret password"
-      />
+      <input type="password" id="password" class="password-input"
+        placeholder="Enter our secret password">
 
-      <br />
-
+      <br>
       <button class="main-btn" onclick="login()">Unlock My Surprise 💜</button>
       <p class="error" id="loginError"></p>
       <p class="footer-note">Made with love, just for you.</p>
@@ -430,12 +476,8 @@
       <p>It's a simple word, but it means a lot to me. 💜</p>
 
       <div class="secret-box">
-        <input
-          type="text"
-          class="secret-input"
-          id="secretAnswer"
-          placeholder="Enter your answer..."
-        />
+        <input type="text" class="secret-input" id="secretAnswer"
+          placeholder="Enter your answer...">
         <button class="main-btn" onclick="checkSecret()">Submit</button>
         <p class="choice-feedback" id="secretFeedback"></p>
       </div>
@@ -451,43 +493,34 @@
 
       <div class="letter">
         <h2>Dear Love,</h2>
-
         <p>
           As 2026 comes to an end, I just want to say how thankful I am
           to have you in my life.
         </p>
-
         <p>
           This year may not have been perfect. We had our happy moments,
           unexpected challenges, misunderstandings, and days when things
           weren't easy.
         </p>
-
         <p>
           But through everything, I'm grateful for the memories we've
           made and the moments we've shared.
         </p>
-
         <p>
           I hope the coming year brings us more happiness, understanding,
           patience, and reasons to smile together.
         </p>
-
         <p>
           Thank you for staying, for being you, and for being part of my story.
         </p>
-
         <p>
           Happy New Year in advance, love. I love you! ❤️
         </p>
-
         <p style="text-align:right;">
-          Always yours,<br />
+          Always yours,<br>
           Your Love 💜
         </p>
       </div>
-
-      <button class="main-btn" onclick="showScreen('memories')">Next 💜</button>
     </div>
   </section>
 
@@ -509,7 +542,6 @@
       </div>
 
       <p class="footer-note">Replace these photos with your favorite memories together.</p>
-      <button class="main-btn" onclick="showScreen('voice')">Continue 💜</button>
     </div>
   </section>
 
@@ -528,8 +560,6 @@
         <source src="love-message.mp3" type="audio/mpeg">
         Your browser does not support audio.
       </audio>
-
-      <button class="main-btn" onclick="showScreen('countdown')">One More Thing 💜</button>
     </div>
   </section>
 
@@ -562,16 +592,20 @@
         </div>
       </div>
 
-      <button class="main-btn" onclick="showScreen('final')">Open Your Final Surprise 🎁</button>
+      <button class="main-btn" onclick="showScreen('final')">
+        Open Your Final Surprise 🎁
+      </button>
     </div>
   </section>
 
-  <!-- FINAL -->
+  <!-- FINAL PAGE -->
   <section class="screen" id="final">
     <div class="card">
       <div class="celebration">🎆 💜 🎆</div>
+
       <div class="small-label">A new chapter begins</div>
-      <h1 class="white-text">Happy New Year, Love!</h1>
+
+      <h1 class="black-text">HAPPY NEW YEAR, LOVE!</h1>
 
       <p>
         Whatever this new year brings, I hope we continue choosing
@@ -585,7 +619,9 @@
 
       <h2 class="purple-text">I love you, always. 💜</h2>
 
-      <button class="main-btn" onclick="celebrate()">One Last Surprise ✨</button>
+      <button class="main-btn" onclick="sendKisses()">
+        KISS 💋
+      </button>
 
       <p class="choice-feedback" id="finalFeedback"></p>
       <p class="footer-note">Made with love, especially for you.</p>
@@ -594,6 +630,20 @@
 
   <script>
     const PASSWORD = "040926";
+
+    // Page order for Back and Next navigation
+    const pageOrder = [
+      "welcome",
+      "question",
+      "secret",
+      "letter",
+      "memories",
+      "voice",
+      "countdown",
+      "final"
+    ];
+
+    let currentPageIndex = 0;
 
     // Create background stars
     const starsContainer = document.getElementById("stars");
@@ -613,26 +663,70 @@
 
       if (enteredPassword === PASSWORD) {
         document.getElementById("loginError").textContent = "";
+
+        document.getElementById("musicPlayer").style.display = "flex";
+
         showScreen("welcome");
+
+        // Try to start music after the user's login click.
+        playMusic();
       } else {
         document.getElementById("loginError").textContent =
           "Oops! That's not the correct password. Try again. 💜";
       }
     }
 
-    // Enter key for login
     document.getElementById("password").addEventListener("keydown", function(e) {
       if (e.key === "Enter") login();
     });
 
-    // Screen navigation
+    // Navigate to a page
     function showScreen(screenId) {
       document.querySelectorAll(".screen").forEach(screen => {
         screen.classList.remove("active");
       });
 
       document.getElementById(screenId).classList.add("active");
+
+      const pageIndex = pageOrder.indexOf(screenId);
+
+      if (pageIndex !== -1) {
+        currentPageIndex = pageIndex;
+      }
+
+      updateNavigation();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Add Back and Next buttons to every page after login
+    function updateNavigation() {
+      document.querySelectorAll(".screen .navigation").forEach(nav => nav.remove());
+
+      const activeScreen = document.querySelector(".screen.active");
+
+      if (!activeScreen || activeScreen.id === "login") return;
+
+      const index = pageOrder.indexOf(activeScreen.id);
+      if (index === -1) return;
+
+      const navigation = document.createElement("div");
+      navigation.className = "navigation";
+
+      if (index > 0) {
+        const backButton = document.createElement("button");
+        backButton.className = "main-btn back-btn";
+        backButton.textContent = "← Back";
+
+        backButton.onclick = function() {
+          showScreen(pageOrder[index - 1]);
+        };
+
+        navigation.appendChild(backButton);
+      }
+
+      // Do not add a Next button on the final page.
+      // Each page keeps its own Continue/Submit action.
+      activeScreen.querySelector(".card").appendChild(navigation);
     }
 
     // Relationship question
@@ -641,9 +735,11 @@
 
       if (isCorrect) {
         feedback.textContent = "Yay! That's the answer I was hoping for! I love you! ❤️";
+
         setTimeout(() => showScreen("secret"), 1400);
       } else {
-        feedback.textContent = "Aww, try again, love. You know which one I want to hear. 🥺";
+        feedback.textContent =
+          "Aww, try again, love. You know which one I want to hear. 🥺";
       }
     }
 
@@ -656,6 +752,7 @@
 
       if (answer === "love") {
         feedback.textContent = "You got it! That's my favorite word. 💜";
+
         setTimeout(() => showScreen("letter"), 1200);
       } else {
         feedback.textContent = "Hmm, not quite. Try again, love. ❤️";
@@ -665,6 +762,29 @@
     document.getElementById("secretAnswer").addEventListener("keydown", function(e) {
       if (e.key === "Enter") checkSecret();
     });
+
+    // Background music controls
+    const backgroundMusic = document.getElementById("backgroundMusic");
+    const musicToggle = document.getElementById("musicToggle");
+
+    function playMusic() {
+      backgroundMusic.play()
+        .then(() => {
+          musicToggle.textContent = "❚❚ Pause";
+        })
+        .catch(() => {
+          musicToggle.textContent = "▶ Play";
+        });
+    }
+
+    function toggleMusic() {
+      if (backgroundMusic.paused) {
+        playMusic();
+      } else {
+        backgroundMusic.pause();
+        musicToggle.textContent = "▶ Play";
+      }
+    }
 
     // New Year countdown - Philippine time (UTC+8)
     function updateCountdown() {
@@ -694,31 +814,36 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Final surprise
-    function celebrate() {
-      document.getElementById("finalFeedback").textContent =
-        "Surprise! Sending you the biggest virtual hug and a thousand kisses! 💜💋🥰";
+    // Falling kiss emoji surprise
+    function sendKisses() {
+      const feedback = document.getElementById("finalFeedback");
 
-      for (let i = 0; i < 25; i++) {
-        const heart = document.createElement("div");
-        heart.textContent = ["💜", "❤️", "💕", "✨", "💗"][Math.floor(Math.random() * 5)];
+      feedback.textContent =
+        "Mwahhh! Sending you unlimited kisses! 💋❤️💜";
 
-        heart.style.position = "fixed";
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.top = "100vh";
-        heart.style.fontSize = "25px";
-        heart.style.zIndex = "9999";
-        heart.style.pointerEvents = "none";
-        heart.style.transition = "transform 3s ease, opacity 3s ease";
+      const kissEmojis = ["💋", "😘", "💋", "😚", "💋"];
 
-        document.body.appendChild(heart);
-
+      // Create 100 falling kisses
+      for (let i = 0; i < 100; i++) {
         setTimeout(() => {
-          heart.style.transform = "translateY(-110vh) rotate(360deg)";
-          heart.style.opacity = "0";
-        }, 50);
+          const kiss = document.createElement("div");
 
-        setTimeout(() => heart.remove(), 3200);
+          kiss.className = "falling-kiss";
+          kiss.textContent =
+            kissEmojis[Math.floor(Math.random() * kissEmojis.length)];
+
+          kiss.style.left = Math.random() * 100 + "vw";
+          kiss.style.fontSize = (20 + Math.random() * 25) + "px";
+          kiss.style.animationDuration = (3 + Math.random() * 4) + "s";
+          kiss.style.animationDelay = (Math.random() * 1.5) + "s";
+
+          document.body.appendChild(kiss);
+
+          setTimeout(() => {
+            kiss.remove();
+          }, 9000);
+
+        }, i * 35);
       }
     }
   </script>
